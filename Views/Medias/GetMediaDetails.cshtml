@@ -1,0 +1,50 @@
+﻿@model Models.Media
+
+@if (Model != null)
+{
+  
+    var user = Models.User.ConnectedUser; // Utilisateur connecté
+    var createur = DAL.DB.Users.Get(Model.OwnerId); // Créateur de la vidéo
+   
+
+    <dl>
+        <dd>
+            @Model.Title
+        </dd>
+        <dd>
+            @Helper.YoutubePlayer(Model.YoutubeId)
+        </dd>
+        <dd class="description">
+            @Model.Description
+        </dd>
+        <dt>
+            Catégorie
+        </dt>
+
+        <dd>
+            @Model.Category
+        </dd>
+
+        <dt>
+            Date de publication
+        </dt>
+
+        <dd>
+            @Helper.When(Model.PublishDate)
+        </dd>
+
+        <dt>
+            @if (createur != null)
+            {
+                <div style="display: flex; align-items: center;">
+                    <div class="UserMediumAvatar"
+                         style="background-image:url('@createur.Avatar'); margin-right: 6px;">
+                    </div>
+                    <span>Publié par @createur.Name</span>
+                </div>
+            }
+            
+        </dt>
+
+    </dl>
+}
